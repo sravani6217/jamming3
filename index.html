@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untold Stories Hyderabad | Jamming Session</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <nav>
+        <h2>UNTOLD STORIES HYDERABAD</h2>
+    </nav>
+
+    <div class="content">
+
+        <h1>🎵 JAMMING SESSION 🎵</h1>
+
+        <p class="tagline">
+            Good Vibes • Insane Energy • Non-Stop Music
+        </p>
+
+        <div class="card">
+
+            <h2>Event Details</h2>
+
+            <p><strong>📅 Date:</strong> 8 August 2026</p>
+
+            <p><strong>🕕 Time:</strong> 6:00 PM – 8:00 PM</p>
+
+            <p><strong>📍 Location:</strong> Bellams Kitchen, Gandimaisamma</p>
+
+            <p><strong>🍔 Free Snacks & Drinks Included</strong></p>
+
+            <hr>
+
+            <h2>Book Your Pass</h2>
+
+            <label>Select Pass Type</label>
+
+            <select id="passType" onchange="updateTotal()">
+
+                <option value="179">🎫 Single Pass - ₹179</option>
+
+                <option value="279">👫 Couple Pass - ₹279</option>
+
+            </select>
+
+            <br><br>
+
+            <label>Number of Passes</label>
+
+            <input
+                type="number"
+                id="quantity"
+                min="1"
+                max="5"
+                value="1"
+                onchange="updateTotal()"
+            >
+
+            <br><br>
+
+            <h2>Total : ₹<span id="total">179</span></h2>
+
+        </div>
+
+        <a href="payment.html">
+            <button>Proceed To Payment</button>
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function updateTotal(){
+
+    let pass = document.getElementById("passType");
+    let quantity = document.getElementById("quantity");
+
+    if(pass.selectedIndex==0){
+
+        quantity.max=8;
+
+    }
+
+    else{
+
+        quantity.max=3;
+
+        if(quantity.value>3){
+
+            quantity.value=3;
+
+        }
+
+    }
+
+    let total = pass.value * quantity.value;
+
+    document.getElementById("total").innerHTML=total;
+
+}
+
+</script>
+
+</body>
+</html>
